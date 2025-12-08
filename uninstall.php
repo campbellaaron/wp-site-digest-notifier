@@ -1,26 +1,38 @@
-<?php 
-
+<?php
 /**
- * Uninstall routine for Site Digest Notifier.
+ * Uninstall handler for Site Digest Notifier.
  *
- * This file is executed when the plugin is deleted via the WordPress admin.
- * It must not be directly accessed.
+ * Removes all plugin options and stored data.
  */
 
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
-    exit; // Exit if accessed directly.
+    exit;
 }
 
-$site_digest_notifier_options = array(
-    'sdn_email_to',
-    'sdn_send_time_utc',
-    'sdn_slack_enabled',
-    'sdn_slack_webhook',
-    'sdn_last_run_gmt',
-    'sdn_failed_logins_count',
-);
+/*
+ * Delete stored options.
+ */
 
-foreach ( $site_digest_notifier_options as $site_digest_notifier_option ) {
-    delete_option( $site_digest_notifier_option );
-    delete_site_option( $site_digest_notifier_option );
-}
+// Core settings.
+delete_option( 'site_digest_notifier_email_to' );
+delete_option( 'site_digest_notifier_send_time_utc' );
+delete_option( 'site_digest_notifier_slack_enabled' );
+delete_option( 'site_digest_notifier_slack_webhook_url' );
+
+// Security / failed login tracking.
+delete_option( 'site_digest_notifier_failed_logins' );
+
+// Optional: if you ever stored a last-run timestamp.
+delete_option( 'site_digest_notifier_last_run' );
+
+/*
+ * If at any point you move settings into a single array option
+ * (e.g. site_digest_notifier_settings), delete it here as well.
+ */
+// delete_option( 'site_digest_notifier_settings' );
+
+/*
+ * Note:
+ * This plugin does not create custom database tables or user meta.
+ * No additional cleanup is required.
+ */

@@ -3,7 +3,7 @@
 
 ![Latest Version](https://img.shields.io/github/v/release/campbellaaron/site-digest-notifier?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-GPLv3-blue.svg)
-![WordPress Tested Up To](https://img.shields.io/badge/WordPress-6.8%2B-green.svg)
+![WordPress Tested Up To](https://img.shields.io/badge/WordPress-6.9%2B-green.svg)
 ![PHP Version](https://img.shields.io/badge/PHP-7.4%2B-blue.svg)
 
 ---
@@ -69,12 +69,12 @@ If you have **WP Crontrol** installed:
 
 - Go to **Tools → Cron Events**
 - Locate the hook:  
-    *sdn_send_site_digest*
+    *site_digest_notifier_send_site_digest*
 - Click **Run Now**
 
 Or use WP-CLI:
 
-wp cron event run sdn_send_site_digest
+wp cron event run site_digest_notifier_send_site_digest
 
 ## 🚀 Roadmap
 ### Planned enhancements:

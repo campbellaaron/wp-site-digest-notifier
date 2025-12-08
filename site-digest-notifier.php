@@ -18,22 +18,26 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
+if ( ! defined( 'SITE_DIGEST_NOTIFIER_PLUGIN_FILE' ) ) {
+    define( 'SITE_DIGEST_NOTIFIER_PLUGIN_FILE', __FILE__ );
+}
+
 define( 'SITE_DIGEST_NOTIFIER_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SITE_DIGEST_NOTIFIER_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
-require_once SITE_DIGEST_NOTIFIER_PLUGIN_DIR . 'includes/class-sdn-settings.php';
-require_once SITE_DIGEST_NOTIFIER_PLUGIN_DIR . 'includes/class-sdn-collector.php';
-require_once SITE_DIGEST_NOTIFIER_PLUGIN_DIR . 'includes/class-sdn-email.php';
-require_once SITE_DIGEST_NOTIFIER_PLUGIN_DIR . 'includes/class-sdn-slack.php';
-require_once SITE_DIGEST_NOTIFIER_PLUGIN_DIR . 'includes/class-sdn-security.php';
-require_once SITE_DIGEST_NOTIFIER_PLUGIN_DIR . 'includes/class-sdn-cron.php';
+require_once SITE_DIGEST_NOTIFIER_PLUGIN_DIR . 'includes/class-site-digest-notifier-settings.php';
+require_once SITE_DIGEST_NOTIFIER_PLUGIN_DIR . 'includes/class-site-digest-notifier-collector.php';
+require_once SITE_DIGEST_NOTIFIER_PLUGIN_DIR . 'includes/class-site-digest-notifier-email.php';
+require_once SITE_DIGEST_NOTIFIER_PLUGIN_DIR . 'includes/class-site-digest-notifier-slack.php';
+require_once SITE_DIGEST_NOTIFIER_PLUGIN_DIR . 'includes/class-site-digest-notifier-security.php';
+require_once SITE_DIGEST_NOTIFIER_PLUGIN_DIR . 'includes/class-site-digest-notifier-cron.php';
 
 class Site_Digest_Notifier {
 
     public function __construct() {
-        SDN_Settings::init();
-        SDN_Cron::init();
-        SDN_Security::init();
+        Site_Digest_Notifier_Settings::init();
+        Site_Digest_Notifier_Cron::init();
+        Site_Digest_Notifier_Security::init();
     }
 }
 
